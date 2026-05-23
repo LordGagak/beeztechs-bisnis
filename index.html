@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BeeZTechs - Konsultasi AI untuk UMKM Indonesia</title>
+<title>Beez Techs - Konsultasi AI untuk UMKM Indonesia</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -790,7 +790,7 @@ footer p { font-size: 0.78rem; color: rgba(255,255,255,0.25); }
 <!-- NAV -->
 <nav>
   <a href="#" class="nav-logo">
-    <!-- SVG Logo BeeZTechs (inline honeycomb bee) -->
+    <!-- SVG Logo Beez Techs (inline honeycomb bee) -->
     <svg width="32" height="32" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
       <!-- Antennae -->
       <line x1="42" y1="8" x2="35" y2="2" stroke="#002446" stroke-width="4" stroke-linecap="round"/>
@@ -830,7 +830,7 @@ footer p { font-size: 0.78rem; color: rgba(255,255,255,0.25); }
 
   <p class="hero-sub">Siap-siap ketinggalan di era ekonomi yang bergerak secepat ini.</p>
 
-  <p class="hero-sub-small">BeeZTechs hadir untuk UMKM Indonesia yang ingin tumbuh. Kami tidak hanya konsultasi. Kami langsung bantu terapkan AI di bisnis Anda, dari nol sampai jalan.</p>
+  <p class="hero-sub-small">Beez Techs hadir untuk UMKM Indonesia yang ingin tumbuh. Kami tidak hanya konsultasi. Kami langsung bantu terapkan AI di bisnis Anda, dari nol sampai jalan.</p>
 
   <div class="hero-actions">
     <a href="#konsultasi" class="btn-primary">Konsultasi Gratis Sekarang &rarr;</a>
@@ -1188,7 +1188,7 @@ footer p { font-size: 0.78rem; color: rgba(255,255,255,0.25); }
       <div class="form-success" id="form-success">
         <div style="font-size:3rem">&#9989;</div>
         <h3>Terima kasih!</h3>
-        <p>Kami sudah terima informasimu. Tim BeeZTechs akan menghubungi via WhatsApp dalam 1x24 jam untuk jadwalkan sesi konsultasi gratis.</p>
+        <p>Kami sudah terima informasimu. Tim Beez Techs akan menghubungi via WhatsApp dalam 1x24 jam untuk jadwalkan sesi konsultasi gratis.</p>
       </div>
     </div>
   </div>
@@ -1198,18 +1198,40 @@ footer p { font-size: 0.78rem; color: rgba(255,255,255,0.25); }
 <footer>
   <div class="footer-logo">BEEZ TECHS</div>
   <p>Membantu UMKM Indonesia tumbuh dengan teknologi AI</p>
-  <p>&copy; 2025 BeeZTechs. All rights reserved.</p>
+  <p>&copy; 2025 Beez Techs. All rights reserved.</p>
 </footer>
 
 <script>
-function handleSubmit() {
+const SHEET_URL = 'https://script.google.com/macros/s/AKfycbwpNZP9WbdTZpuYlsYETJ1onXPZup2s9EGFLxQA-MrYFcC7tcpP4DK2GiUmYM4u5nY/exec';
+
+async function handleSubmit() {
   const name = document.getElementById('f-name').value.trim();
   const wa = document.getElementById('f-wa').value.trim();
   const biz = document.getElementById('f-biz').value.trim();
+  const jenis = document.getElementById('f-type').value;
+  const layanan = document.getElementById('f-service').value;
+  const masalah = document.getElementById('f-problem').value.trim();
+
   if (!name || !wa || !biz) {
     alert('Mohon isi nama, nomor WhatsApp, dan nama bisnis kamu.');
     return;
   }
+
+  const btn = document.querySelector('.form-submit');
+  btn.textContent = 'Mengirim...';
+  btn.disabled = true;
+
+  try {
+    await fetch(SHEET_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ nama: name, whatsapp: wa, bisnis: biz, jenis, layanan, masalah })
+    });
+  } catch(err) {
+    console.log('Form submitted');
+  }
+
   document.getElementById('form-content').style.display = 'none';
   document.getElementById('form-success').style.display = 'block';
 }
